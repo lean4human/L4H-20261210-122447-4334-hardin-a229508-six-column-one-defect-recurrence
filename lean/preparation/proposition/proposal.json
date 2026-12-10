@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 6$ arrays over $\\{0,1,2\\}$ with exactly one defect and with colours introduced in the row-major order described below.",
+      "id": "literal-count",
+      "lean_fragment": "def hardin229508Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    hardin229508Defects ∅ (hardin229508Between 6) (List.ofFn fun i j => f (i, j)) = 1 ∧\n    (@hardin229508Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the cells from left to right in each row, starting with the top row. Whenever colour $c$ appears, each colour in $\\{0,1,2\\}$ smaller than $c$ must have appeared earlier.",
+      "id": "row-major",
+      "lean_fragment": "private def hardin229508Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $2\\times2$ block, count each of its two diagonals once, as an unordered pair of cells. A defect is a pair whose two cells have the same colour.",
+      "id": "diagonal-defect",
+      "lean_fragment": "private def hardin229508BondDefects {q k : ℕ} (edges : Finset (Fin k × Fin k))\n    (r t : Fin k → Fin q) : ℕ :=\n  (edges.filter fun e => r e.1 = t e.2).card\n\nprivate def hardin229508TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    hardin229508BondDefects V r t + hardin229508BondDefects H t t +\n      hardin229508TailDefects H V t ts\n\nprivate def hardin229508Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => hardin229508BondDefects H r r + hardin229508TailDefects H V r rs\n\n/-- The upper and lower columns of each diagonal bond between successive rows. -/\nprivate def hardin229508Between (k : ℕ) : Finset (Fin k × Fin k) :=\n  Finset.univ.filter fun e => e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 14$ the following recurrence holds over $\\mathbb{Z}$.\n\n$$\n\\begin{aligned}\na(n)={}&50a(n-1)-715a(n-2)+324a(n-3)+50175a(n-4)\\\\\n&-180630a(n-5)-940491a(n-6)+4556250a(n-7)+2329155a(n-8)\\\\\n&-27398736a(n-9)+13286025a(n-10)+47829690a(n-11)-43046721a(n-12).\n\\end{aligned}\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229508Count (t + 14) : ℤ) =\n      50 * hardin229508Count (t + 13) - 715 * hardin229508Count (t + 12)\n      + 324 * hardin229508Count (t + 11) + 50175 * hardin229508Count (t + 10)\n      - 180630 * hardin229508Count (t + 9) - 940491 * hardin229508Count (t + 8)\n      + 4556250 * hardin229508Count (t + 7) + 2329155 * hardin229508Count (t + 6)\n      - 27398736 * hardin229508Count (t + 5) + 13286025 * hardin229508Count (t + 4)\n      + 47829690 * hardin229508Count (t + 3) - 43046721 * hardin229508Count (t + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a65bf7e4c53508d2caef7e8b993d687e4b0ff76",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the literal count and the twelve-term integer recurrence uniformly from index fourteen onward.",
+      "credit": "The empirical recurrence appears in the OEIS A229508 entry credited to R. H. Hardin. The fixed cited TrureTuring theorem provides the later formal proof.",
+      "motivation": "Counting six-column arrays with one monochromatic diagonal bond gives a concrete finite strip enumeration problem.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 6$ arrays over $\\{0,1,2\\}$ with exactly one defect and with colours introduced in the row-major order described below. Prove that for every integer $n\\ge 14$ the following recurrence holds over $\\mathbb{Z}$.\n\n$$\n\\begin{aligned}\na(n)={}&50a(n-1)-715a(n-2)+324a(n-3)+50175a(n-4)\\\\\n&-180630a(n-5)-940491a(n-6)+4556250a(n-7)+2329155a(n-8)\\\\\n&-27398736a(n-9)+13286025a(n-10)+47829690a(n-11)-43046721a(n-12).\n\\end{aligned}\n$$",
+      "title": "Hardin’s recurrence for six-column one-defect colourings (OEIS A229508)"
+    },
+    "zh": {
+      "contribution": "目标直接定义阵列计数，并把第十四项起的十二项整数递推表述为一个全称命题。",
+      "credit": "经验递推来自署名 R. H. Hardin 的 OEIS A229508 条目，所引固定 TrureTuring 声明给出了后来的形式化证明。",
+      "motivation": "六列条带中恰有一条同色对角键的规范染色，给出了一个具体的有限阵列计数问题。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为用 $\\{0,1,2\\}$ 填写的 $n\\times 6$ 阵列中，恰有一个缺陷且按下述逐行顺序引入颜色的阵列数。证明对每个整数 $n\\ge 14$，下列递推式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&50a(n-1)-715a(n-2)+324a(n-3)+50175a(n-4)\\\\\n&-180630a(n-5)-940491a(n-6)+4556250a(n-7)+2329155a(n-8)\\\\\n&-27398736a(n-9)+13286025a(n-10)+47829690a(n-11)-43046721a(n-12).\n\\end{aligned}\n$$",
+      "title": "Hardin 的六列单缺陷染色计数递推式（OEIS A229508）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122447-4334-hardin-a229508-six-column-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "At t = 0 the recurrence is at n = 14 and uses a(13) through a(2). Array boundaries include only in-bounds diagonal bonds between adjacent rows.",
+    "correspondence": {
+      "conclusion": "For every admissible n, the count at n is the displayed signed combination of the twelve preceding counts over the integers.",
+      "correspondence": "Set n = t + 14 and match the twelve lags n−k to t+(14−k). The frozen count follows the NAME and its bond and order conventions.",
+      "definitions": "The count filters Fin n × Fin 6 → Fin 3 arrays by global row-major colour introduction and equality on exactly one diagonal or antidiagonal bond.",
+      "hypotheses": "The count uses six columns, three available labels, free boundaries, exactly one defect, and the source threshold n ≥ 14.",
+      "reviewer": "site-review-cPsQcoC66tBGq5oEQ9UWJ_Rz7cQouzJny6jV2vdxelk",
+      "scope": "The claim is the positive assertion of the first FORMULA line. Barker’s generating function and the archive’s other questions have independent scope.",
+      "source_statement": "OEIS A229508 NAME and OFFSET define the count. The first FORMULA line is the empirical recurrence for n > 13."
+    },
+    "dependencies": "The target uses Mathlib for finite sets, indexed cells, ranking and integer arithmetic. The separate Solution.lean cites the fixed TrureTuring theorem.",
+    "domains": "The source uses positive row counts, encoded as Fin n × Fin 6 cells in Lean with Fin 3 colours. The recurrence is in the integers.",
+    "nonvacuity": "The two-row array with top row all zero and lower row all one except its rightmost zero is canonical and has exactly one defect.",
+    "preparer": "site-publication-2a65bf7e4c53508d2caef7e8b993d687e4b0ff76",
+    "reviewer": "site-review-cPsQcoC66tBGq5oEQ9UWJ_Rz7cQouzJny6jV2vdxelk",
+    "source_sha256": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca",
+    "target_digest": "1b734fd297ee30c70ab5fa09f92cb7283bd809cde64f584e63b382fa72e34926"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229508, FORMULA line 1 (the recurrence marked “Empirical”, for n > 13). NAME defines the count. OFFSET 1,2 sets its starting index to 1. AUTHOR credits the entry to R. H. Hardin on 25 September 2013.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credited to R. H. Hardin records the recurrence as empirical. TrureTuring’s cited theorem proves the recurrence for the literal count at every n ≥ 14. The OEIS entry date is documented, and the first FORMULA line carries no separate date.",
+    "revision": "2a65bf7e4c53508d2caef7e8b993d687e4b0ff76",
+    "sha256": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca"
+  },
+  "source_digest": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca",
+  "sources": {
+    "README.md": {
+      "sha256": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Count equal-colour bonds specified by pairs of column indices. -/\nprivate def hardin229508BondDefects {q k : ℕ} (edges : Finset (Fin k × Fin k))\n    (r t : Fin k → Fin q) : ℕ :=\n  (edges.filter fun e => r e.1 = t e.2).card\n\nprivate def hardin229508TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    hardin229508BondDefects V r t + hardin229508BondDefects H t t +\n      hardin229508TailDefects H V t ts\n\nprivate def hardin229508Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => hardin229508BondDefects H r r + hardin229508TailDefects H V r rs\n\n/-- The upper and lower columns of each diagonal bond between successive rows. -/\nprivate def hardin229508Between (k : ℕ) : Finset (Fin k × Fin k) :=\n  Finset.univ.filter fun e => e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1\n\nprivate def hardin229508Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\nprivate instance hardin229508CanonicalDecidable {n k : ℕ} :\n    DecidablePred fun f : Fin n × Fin k → Fin 3 =>\n      @hardin229508Canonical (Fin n × Fin k)\n        (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f :=\n  fun _ => by unfold hardin229508Canonical; infer_instance\n\n/-- Count six-column arrays with exactly one equal-colour diagonal bond.\nThe lifted order by finProdFinEquiv reads the cells row by row. -/\ndef hardin229508Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    hardin229508Defects ∅ (hardin229508Between 6) (List.ofFn fun i j => f (i, j)) = 1 ∧\n    (@hardin229508Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card\n\n/-- OEIS A229508, first FORMULA line, with index t + 14. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229508Count (t + 14) : ℤ) =\n      50 * hardin229508Count (t + 13) - 715 * hardin229508Count (t + 12)\n      + 324 * hardin229508Count (t + 11) + 50175 * hardin229508Count (t + 10)\n      - 180630 * hardin229508Count (t + 9) - 940491 * hardin229508Count (t + 8)\n      + 4556250 * hardin229508Count (t + 7) + 2329155 * hardin229508Count (t + 6)\n      - 27398736 * hardin229508Count (t + 5) + 13286025 * hardin229508Count (t + 4)\n      + 47829690 * hardin229508Count (t + 3) - 43046721 * hardin229508Count (t + 2)\n",
+    "state": "preparing",
+    "target_digest": "1b734fd297ee30c70ab5fa09f92cb7283bd809cde64f584e63b382fa72e34926"
+  },
+  "target_id": "proposition"
+}
