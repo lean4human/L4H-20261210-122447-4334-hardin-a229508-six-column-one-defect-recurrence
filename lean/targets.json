@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122447-4334-hardin-a229508-six-column-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 6$ arrays over $\\{0,1,2\\}$ with exactly one defect and with colours introduced in the row-major order described below. Prove that for every integer $n\\ge 14$ the following recurrence holds over $\\mathbb{Z}$.\n\n$$\n\\begin{aligned}\na(n)={}&50a(n-1)-715a(n-2)+324a(n-3)+50175a(n-4)\\\\\n&-180630a(n-5)-940491a(n-6)+4556250a(n-7)+2329155a(n-8)\\\\\n&-27398736a(n-9)+13286025a(n-10)+47829690a(n-11)-43046721a(n-12).\n\\end{aligned}\n$$",
+          "title": "Hardin’s recurrence for six-column one-defect colourings (OEIS A229508)",
+          "value": "The recurrence determines every later strip count from finitely many initial counts. It applies to the row-major canonical colourings with exactly one monochromatic diagonal bond."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为用 $\\{0,1,2\\}$ 填写的 $n\\times 6$ 阵列中，恰有一个缺陷且按下述逐行顺序引入颜色的阵列数。证明对每个整数 $n\\ge 14$，下列递推式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&50a(n-1)-715a(n-2)+324a(n-3)+50175a(n-4)\\\\\n&-180630a(n-5)-940491a(n-6)+4556250a(n-7)+2329155a(n-8)\\\\\n&-27398736a(n-9)+13286025a(n-10)+47829690a(n-11)-43046721a(n-12).\n\\end{aligned}\n$$",
+          "title": "Hardin 的六列单缺陷染色计数递推式（OEIS A229508）",
+          "value": "该递推式由有限个初值确定其后所有条带的计数，适用于按逐行顺序规范化、恰有一条同色对角线键的染色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229508, FORMULA line 1 (the recurrence marked “Empirical”, for n > 13). NAME defines the count. OFFSET 1,2 sets its starting index to 1. AUTHOR credits the entry to R. H. Hardin on 25 September 2013.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credited to R. H. Hardin records the recurrence as empirical. TrureTuring’s cited theorem proves the recurrence for the literal count at every n ≥ 14. The OEIS entry date is documented, and the first FORMULA line carries no separate date.",
+        "revision": "2a65bf7e4c53508d2caef7e8b993d687e4b0ff76",
+        "sha256": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca"
+      },
+      "state": "preparing",
+      "target_digest": "1b734fd297ee30c70ab5fa09f92cb7283bd809cde64f584e63b382fa72e34926"
+    }
+  }
 }
