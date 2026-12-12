@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One row has no admissible bond and contributes zero. The least recurrence input is index two.",
+      "clause": "literal-count",
+      "conclusion": "The count is the natural number of admitted arrays before coercion to the integers for the recurrence.",
+      "definitions": "A function from Fin n × Fin 6 to Fin 3 specifies one whole array over the three allowed labels. The filter cardinality counts the accepted arrays.",
+      "dependencies": "A finite function space, two decidable predicates and Finset.card express the literal count.",
+      "hypotheses": "The filter conjoins exactly one equal-colour diagonal bond and the row-major colour-introduction predicate.",
+      "nonvacuity": "Use two rows with the top row all zero and the bottom row all one except the rightmost zero. Exactly one of the ten diagonal bonds is monochromatic.",
+      "quantifiers": "The manuscript defines the count for each positive n. Lean extends the same count to natural n and the target only uses positive arguments.",
+      "scope_and_credit": "The array size, alphabet and one-defect count come from the NAME field of Hardin’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no earlier witness and must be zero. Unused colours impose no requirements.",
+      "clause": "row-major",
+      "conclusion": "The canonical predicate enforces introduction of the colours in label order for the entire array.",
+      "definitions": "The order lifted from finProdFinEquiv is by the row-major cell rank 6i+j at width six. Colours have the standard order of Fin 3.",
+      "dependencies": "The count uses the lifted cell order, the Fin 3 order and a finite decidability instance for the canonical predicate.",
+      "hypotheses": "The premise b < f i compares b with the colour of the current cell. The witness has j < i and f j = b.",
+      "nonvacuity": "The two-row exact-one example uses zero and one and has a zero before the first one.",
+      "quantifiers": "For every cell i and every smaller colour b, some strictly earlier cell j must have colour b.",
+      "scope_and_credit": "The ordering is the row-major 0..2 convention of the OEIS NAME, with a single order across all rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column values in Fin 6 differ by exactly one. The row-list recursion visits adjacent rows and stops at the strip ends.",
+      "clause": "diagonal-defect",
+      "conclusion": "The filtered cardinalities summed along the row list count both diagonals of each in-bounds 2 × 2 block once each.",
+      "definitions": "Each pair of upper and lower columns defines one unordered cell bond. Equality of its endpoint colours contributes one defect.",
+      "dependencies": "The definition uses the between-row Finset, its equality filter, and recursion over the List.ofFn row list.",
+      "hypotheses": "The within-row edge set is empty. The total number of matching bonds must equal one in the count filter.",
+      "nonvacuity": "At two rows the two slopes give ten possible bonds. The changed corner in the example creates a single matching bond.",
+      "quantifiers": "The count ranges over successive row pairs and adjacent column indices in both possible slopes.",
+      "scope_and_credit": "The OEIS NAME specifies diagonal and antidiagonal connections and exactly one mistake. These are their finite-strip definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the equality begins with a(14) and its smallest argument is a(2). The least allowed n is 14.",
+      "clause": "integer-recurrence",
+      "conclusion": "The integer equality has the twelve signed coefficients in OEIS order. The left-hand cast places the right-hand operations in ℤ.",
+      "definitions": "The natural counts at t+14 and t+13 down to t+2 denote a(n) and a(n−1) down to a(n−12) after shifting the index.",
+      "dependencies": "The target uses the literal count and integer arithmetic. The fixed theorem supplies the positive proof of this recurrence.",
+      "hypotheses": "Width, palette, row order and defect count are fixed by hardin229508Count. The parameter t supplies the full source index range.",
+      "nonvacuity": "The natural parameter includes t = 0 and all larger indices, so the proposition has instances starting at the source boundary.",
+      "quantifiers": "The target quantifies over t : ℕ. The correspondence n = t + 14 ranges over every integer n > 13 exactly once.",
+      "scope_and_credit": "The first OEIS FORMULA line is empirical in the entry credited to Hardin. TrureTuring proves this recurrence. Barker’s second line is independent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0d735a0c3f6dbd99ac82502f1197bbe0c5101033fd5e5b42a2754544cbea79e",
+  "repository": "lean4human/L4H-20261210-122447-4334-hardin-a229508-six-column-one-defect-recurrence",
+  "reviewer_operation": "site-review-cPsQcoC66tBGq5oEQ9UWJ_Rz7cQouzJny6jV2vdxelk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README restates the OEIS A229508 NAME, its offset-one domain and the first FORMULA line. The four anchored clauses cover the array and cardinality, canonical order, both slopes of the exact-one defect condition, and every term of the integer equality at each n > 13. The Lean index t + 14 covers exactly that range. The second FORMULA line is Colin Barker’s generating function and has its own proof obligation.",
+  "source_digest": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca",
+  "target_id": "proposition"
+}

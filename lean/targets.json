@@ -24,6 +24,30 @@
           "value": "该递推式由有限个初值确定其后所有条带的计数，适用于按逐行顺序规范化、恰有一条同色对角线键的染色。"
         }
       },
+      "review": {
+        "boundary_cases": "At t = 0 the recurrence is at n = 14 and uses a(13) through a(2). Array boundaries include only in-bounds diagonal bonds between adjacent rows.",
+        "correspondence": {
+          "conclusion": "For every admissible n, the count at n is the displayed signed combination of the twelve preceding counts over the integers.",
+          "correspondence": "Set n = t + 14 and match the twelve lags n−k to t+(14−k). The frozen count follows the NAME and its bond and order conventions.",
+          "definitions": "The count filters Fin n × Fin 6 → Fin 3 arrays by global row-major colour introduction and equality on exactly one diagonal or antidiagonal bond.",
+          "hypotheses": "The count uses six columns, three available labels, free boundaries, exactly one defect, and the source threshold n ≥ 14.",
+          "reviewer": "site-review-cPsQcoC66tBGq5oEQ9UWJ_Rz7cQouzJny6jV2vdxelk",
+          "scope": "The claim is the positive assertion of the first FORMULA line. Barker’s generating function and the archive’s other questions have independent scope.",
+          "source_statement": "OEIS A229508 NAME and OFFSET define the count. The first FORMULA line is the empirical recurrence for n > 13."
+        },
+        "dependencies": "The target uses Mathlib for finite sets, indexed cells, ranking and integer arithmetic. The separate Solution.lean cites the fixed TrureTuring theorem.",
+        "domains": "The source uses positive row counts, encoded as Fin n × Fin 6 cells in Lean with Fin 3 colours. The recurrence is in the integers.",
+        "evidence": {
+          "audit_sha256": "2f087308dc9523e3fd2fc437c9c0923b768dc69a598f4fff9362491d1a7571fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0d735a0c3f6dbd99ac82502f1197bbe0c5101033fd5e5b42a2754544cbea79e"
+        },
+        "nonvacuity": "The two-row array with top row all zero and lower row all one except its rightmost zero is canonical and has exactly one defect.",
+        "preparer": "site-publication-2a65bf7e4c53508d2caef7e8b993d687e4b0ff76",
+        "reviewer": "site-review-cPsQcoC66tBGq5oEQ9UWJ_Rz7cQouzJny6jV2vdxelk",
+        "source_sha256": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca",
+        "target_digest": "1b734fd297ee30c70ab5fa09f92cb7283bd809cde64f584e63b382fa72e34926"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "2a65bf7e4c53508d2caef7e8b993d687e4b0ff76",
         "sha256": "1023131a2a462fb524d69ec93beb05b8c031de276fe782a24fdeb734857fc8ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b734fd297ee30c70ab5fa09f92cb7283bd809cde64f584e63b382fa72e34926"
     }
   }
